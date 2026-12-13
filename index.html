@@ -4,82 +4,194 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>พศวีร์ โภคินศิริ | Phasawee Phokinsiri</title>
+<title>Phasawee Phokinsiri | Portfolio</title>
 
 <style>
 
+:root{
+--primary:#2563eb;
+--secondary:#1e40af;
+--light:#f8fafc;
+--dark:#1e293b;
+--card:#ffffff;
+}
+
 *{
-    box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
 }
 
 body{
-    font-family:Segoe UI,Tahoma,sans-serif;
-    max-width:1100px;
-    margin:auto;
-    padding:20px;
-    background:#f4f6f9;
-    color:#333;
+font-family:'Segoe UI',sans-serif;
+background:#eef2f7;
+color:#333;
+line-height:1.6;
 }
 
 .language-switch{
-    text-align:right;
-    margin-bottom:20px;
+position:fixed;
+top:20px;
+right:20px;
+z-index:999;
 }
 
-button{
-    padding:10px 16px;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    background:#0d6efd;
-    color:white;
-    margin-left:5px;
+.language-switch button{
+padding:8px 15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:white;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+font-weight:600;
+margin-left:5px;
 }
 
-button:hover{
-    background:#0b5ed7;
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+background:
+linear-gradient(
+135deg,
+#2563eb,
+#3b82f6,
+#60a5fa
+);
+color:white;
 }
 
-header{
-    text-align:center;
-    padding:60px 20px;
+.profile{
+width:190px;
+height:190px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid rgba(255,255,255,.5);
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+margin-bottom:25px;
+animation:float 4s ease-in-out infinite;
 }
 
-h1{
-    color:#0d6efd;
-    margin-bottom:10px;
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:10px;
+}
+
+.hero h3{
+font-weight:400;
+margin-bottom:15px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:40px 20px;
 }
 
 .card{
-    background:white;
-    margin:20px 0;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(10px);
+border-radius:24px;
+padding:30px;
+margin-bottom:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.3s;
 }
 
-h2{
-    color:#0d6efd;
+.card:hover{
+transform:translateY(-6px);
 }
 
-ul{
-    line-height:1.8;
+.card h2{
+color:var(--primary);
+margin-bottom:15px;
+}
+
+.skills{
+display:grid;
+gap:15px;
+}
+
+.skill-item span{
+font-weight:600;
+}
+
+.bar{
+width:100%;
+background:#ddd;
+height:10px;
+border-radius:20px;
+overflow:hidden;
+margin-top:5px;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(
+90deg,
+#2563eb,
+#60a5fa
+);
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.project-card{
+padding:20px;
+background:#f8fafc;
+border-radius:15px;
+border-left:5px solid var(--primary);
+transition:.3s;
+}
+
+.project-card:hover{
+transform:translateY(-5px);
 }
 
 footer{
-    text-align:center;
-    margin-top:40px;
-    color:#666;
+text-align:center;
+padding:40px;
+color:#666;
 }
 
 .hidden{
-    display:none;
+display:none;
 }
 
-.project{
-    border-left:4px solid #0d6efd;
-    padding-left:15px;
-    margin-bottom:20px;
+.fade{
+animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 
 </style>
@@ -88,191 +200,181 @@ footer{
 <body>
 
 <div class="language-switch">
-    <button onclick="changeLanguage('th')">ไทย</button>
-    <button onclick="changeLanguage('en')">English</button>
+<button onclick="changeLanguage('th')">ไทย</button>
+<button onclick="changeLanguage('en')">EN</button>
 </div>
 
-<header>
+<section class="hero">
+
+<img class="profile"
+src="images/profile.jpg"
+alt="Profile">
 
 <h1 id="name-th">พศวีร์ โภคินศิริ</h1>
 <h1 id="name-en" class="hidden">Phasawee Phokinsiri</h1>
 
-<p id="position-th">
-ทนายความ | ผู้เชี่ยวชาญด้านการปรับปรุงกระบวนการทางกฎหมาย |
-AI และ Digital Transformation
+<h3 id="title-th">
+ทนายความ | ผู้เชี่ยวชาญด้านการปรับปรุงกระบวนการทางกฎหมาย
+</h3>
+
+<h3 id="title-en" class="hidden">
+Lawyer | Legal Process Optimization Specialist
+</h3>
+
+<p id="subtitle-th">
+AI • Digital Transformation • Process Improvement
 </p>
 
-<p id="position-en" class="hidden">
-Lawyer | Legal Process Optimization Specialist |
-AI & Digital Transformation
+<p id="subtitle-en" class="hidden">
+AI • Digital Transformation • Process Improvement
 </p>
 
-</header>
+</section>
 
-<div class="card">
+<div class="container">
 
-<h2 id="about-title-th">เกี่ยวกับฉัน</h2>
-<h2 id="about-title-en" class="hidden">About Me</h2>
+<div class="card fade">
 
-<p id="about-th">
-มีประสบการณ์ด้านงานกฎหมาย การดำเนินคดี การบริหารจัดการงานติดตามหนี้
-การปรับปรุงกระบวนการทำงาน และการประยุกต์ใช้เทคโนโลยีดิจิทัล
-เพื่อเพิ่มประสิทธิภาพในการดำเนินงานขององค์กร
+<h2 id="about-th">เกี่ยวกับฉัน</h2>
+<h2 id="about-en" class="hidden">About Me</h2>
+
+<p id="about-content-th">
+มีประสบการณ์ด้านกฎหมาย การดำเนินคดี การบริหารจัดการงานติดตามหนี้
+การพัฒนากระบวนการทำงาน และการนำ AI มาช่วยเพิ่มประสิทธิภาพองค์กร
 </p>
 
-<p id="about-en" class="hidden">
-Experienced in legal operations, litigation management,
-debt recovery processes, business process improvement,
-and digital transformation initiatives.
-Passionate about leveraging technology and AI to improve organizational efficiency.
+<p id="about-content-en" class="hidden">
+Experienced in legal operations, litigation,
+debt recovery management, process improvement,
+and AI-driven digital transformation initiatives.
 </p>
 
 </div>
 
-<div class="card">
+<div class="card fade">
 
-<h2 id="expertise-title-th">ความเชี่ยวชาญ</h2>
-<h2 id="expertise-title-en" class="hidden">Expertise</h2>
+<h2 id="exp-th">ประสบการณ์</h2>
+<h2 id="exp-en" class="hidden">Experience</h2>
 
-<ul id="expertise-th">
-<li>การบริหารงานกฎหมาย</li>
-<li>การดำเนินคดีและติดตามคดี</li>
+<ul id="exp-list-th">
+<li>การบริหารงานคดีและงานกฎหมาย</li>
 <li>การติดตามหนี้และฟื้นฟูหนี้</li>
-<li>การปรับปรุงกระบวนการทำงาน</li>
-<li>Microsoft Power Platform</li>
-<li>AI Transformation</li>
+<li>Digital Transformation</li>
+<li>การออกแบบ Workflow และ Dashboard</li>
+<li>การนำ AI และ Automation มาใช้งาน</li>
 </ul>
 
-<ul id="expertise-en" class="hidden">
-<li>Legal Operations</li>
-<li>Litigation Management</li>
+<ul id="exp-list-en" class="hidden">
+<li>Legal Case Management</li>
 <li>Collection & Recovery Operations</li>
-<li>Business Process Improvement</li>
-<li>Microsoft Power Platform</li>
-<li>AI Transformation</li>
+<li>Digital Transformation Projects</li>
+<li>Workflow & Dashboard Design</li>
+<li>AI & Automation Adoption</li>
 </ul>
 
 </div>
 
-<div class="card">
+<div class="card fade">
 
-<h2 id="exp-title-th">ประสบการณ์การทำงาน</h2>
-<h2 id="exp-title-en" class="hidden">Work Experience</h2>
+<h2>Skills</h2>
 
-<ul id="exp-th">
-<li>บริหารและติดตามคดีทางกฎหมาย</li>
-<li>บริหารกระบวนการติดตามหนี้และฟื้นฟูหนี้</li>
-<li>จัดทำและตรวจสอบเอกสารทางกฎหมาย</li>
-<li>ออกแบบและพัฒนากระบวนการทำงานดิจิทัล</li>
-<li>นำ AI และ Automation มาประยุกต์ใช้ในการทำงาน</li>
-</ul>
+<div class="skills">
 
-<ul id="exp-en" class="hidden">
-<li>Litigation and Case Management</li>
-<li>Collection & Recovery Process Management</li>
-<li>Legal Documentation and Contract Review</li>
-<li>Digital Process Transformation</li>
-<li>AI and Automation Adoption</li>
-</ul>
-
+<div class="skill-item">
+<span>Legal Operations</span>
+<div class="bar">
+<div class="fill" style="width:95%"></div>
+</div>
 </div>
 
-<div class="card">
-
-<h2 id="project-title-th">ผลงานสำคัญ</h2>
-<h2 id="project-title-en" class="hidden">Key Projects</h2>
-
-<div class="project">
-
-<h3 id="p1-th">e-POA Transformation</h3>
-<h3 id="p1-en" class="hidden">e-POA Transformation</h3>
-
-<p id="p1desc-th">
-ออกแบบกระบวนการมอบอำนาจแบบดิจิทัล
-เพื่อลดเอกสารและเพิ่มความสามารถในการตรวจสอบย้อนหลัง
-</p>
-
-<p id="p1desc-en" class="hidden">
-Designed a digital Power of Attorney workflow
-to reduce paperwork and improve auditability.
-</p>
-
+<div class="skill-item">
+<span>Process Improvement</span>
+<div class="bar">
+<div class="fill" style="width:95%"></div>
+</div>
 </div>
 
-<div class="project">
-
-<h3 id="p2-th">Collection Recovery Dashboard</h3>
-<h3 id="p2-en" class="hidden">Collection Recovery Dashboard</h3>
-
-<p id="p2desc-th">
-ออกแบบ Dashboard ติดตามสถานะงานติดตามหนี้
-และวัดผลประสิทธิภาพของทีม
-</p>
-
-<p id="p2desc-en" class="hidden">
-Developed dashboards to monitor recovery processes
-and visualize team performance.
-</p>
-
+<div class="skill-item">
+<span>Digital Transformation</span>
+<div class="bar">
+<div class="fill" style="width:90%"></div>
+</div>
 </div>
 
-<div class="project">
-
-<h3 id="p3-th">AI Knowledge Hub</h3>
-<h3 id="p3-en" class="hidden">AI Knowledge Hub</h3>
-
-<p id="p3desc-th">
-พัฒนาศูนย์กลางองค์ความรู้ด้าน AI
-เพื่อสนับสนุนการเรียนรู้และการใช้งานในองค์กร
-</p>
-
-<p id="p3desc-en" class="hidden">
-Built an AI knowledge hub to support learning,
-knowledge sharing, and AI adoption.
-</p>
+<div class="skill-item">
+<span>AI Adoption</span>
+<div class="bar">
+<div class="fill" style="width:90%"></div>
+</div>
+</div>
 
 </div>
 
 </div>
 
-<div class="card">
+<div class="card fade">
 
-<h2 id="contact-title-th">ช่องทางติดต่อ</h2>
-<h2 id="contact-title-en" class="hidden">Contact</h2>
+<h2 id="project-th">ผลงานสำคัญ</h2>
+<h2 id="project-en" class="hidden">Key Projects</h2>
 
-<div id="contact-th">
-<p><strong>GitHub:</strong> phphasawee-ai</p>
-<p><strong>LinkedIn:</strong> เพิ่มลิงก์ของคุณ</p>
-<p><strong>Email:</strong> เพิ่มอีเมลของคุณ</p>
+<div class="projects">
+
+<div class="project-card">
+<h3>e-POA Transformation</h3>
+<p>Digital Power of Attorney Workflow</p>
 </div>
 
-<div id="contact-en" class="hidden">
-<p><strong>GitHub:</strong> phphasawee-ai</p>
-<p><strong>LinkedIn:</strong> Add your LinkedIn URL</p>
-<p><strong>Email:</strong> Add your email address</p>
+<div class="project-card">
+<h3>Collection Dashboard</h3>
+<p>Recovery Performance Monitoring</p>
+</div>
+
+<div class="project-card">
+<h3>AI Knowledge Hub</h3>
+<p>AI Learning & Knowledge Sharing Platform</p>
+</div>
+
+<div class="project-card">
+<h3>Legal Workflow Automation</h3>
+<p>Process Optimization & Automation</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="card fade">
+
+<h2 id="contact-th">ช่องทางติดต่อ</h2>
+<h2 id="contact-en" class="hidden">Contact</h2>
+
+<p>GitHub: phphasawee-ai</p>
+<p>Email: your-email@example.com</p>
+<p>LinkedIn: your-linkedin-url</p>
+
 </div>
 
 </div>
 
 <footer>
-    © 2026 Phasawee Phokinsiri
+© 2026 Phasawee Phokinsiri
 </footer>
 
 <script>
 
 function changeLanguage(lang){
 
-const thElements=document.querySelectorAll('[id$="-th"]');
-const enElements=document.querySelectorAll('[id$="-en"]');
+const th=document.querySelectorAll('[id$="-th"]');
+const en=document.querySelectorAll('[id$="-en"]');
 
-if(lang==='th'){
-    thElements.forEach(el=>el.classList.remove('hidden'));
-    enElements.forEach(el=>el.classList.add('hidden'));
+if(lang==="th"){
+th.forEach(e=>e.classList.remove('hidden'));
+en.forEach(e=>e.classList.add('hidden'));
 }
 
-if(lang==='en'){
-    thElements.forEach(el=>el.classList.add('hidden'));
-    enElements.forEach(el=>el.classList.remove('hidden'));
+if(lang==="en"){
+th.forEach(e=>e.classList.add('hidden'));
+en.forEach(e=>e.classList.remove('hidden'));
 }
 
 }
