@@ -46,22 +46,16 @@ body{
   line-height:1.7;
 }
 
-/* ===== NAVBAR ===== */
-
 .navbar{
   position:sticky;
   top:0;
   z-index:1000;
-
   display:flex;
   justify-content:space-between;
   align-items:center;
-
   padding:15px 30px;
-
-  background:rgba(255,255,255,.9);
+  background:rgba(255,255,255,.92);
   backdrop-filter:blur(12px);
-
   box-shadow:0 2px 10px rgba(0,0,0,.08);
 }
 
@@ -82,13 +76,9 @@ body.dark .navbar{
 }
 
 .nav-links a{
-  color:var(--text);
   text-decoration:none;
+  color:var(--text);
   font-weight:600;
-}
-
-.nav-links a:hover{
-  color:var(--primary);
 }
 
 .controls{
@@ -103,45 +93,34 @@ body.dark .navbar{
   border-radius:10px;
   background:var(--primary);
   color:white;
-  font-weight:600;
 }
-
-/* ===== HERO ===== */
 
 .hero{
   min-height:90vh;
-
   display:flex;
   flex-direction:column;
   justify-content:center;
   align-items:center;
-
   text-align:center;
   padding:40px;
-
   background:linear-gradient(
       135deg,
       #2563eb,
       #3b82f6,
       #60a5fa
   );
-
   color:white;
 }
 
 .profile{
   width:220px;
   height:220px;
-
   object-fit:cover;
   object-position:center top;
-
   border-radius:50%;
   border:5px solid rgba(255,255,255,.5);
-
   box-shadow:0 15px 35px rgba(0,0,0,.25);
-}
-
+  margin-bottom:25px;
   animation:float 4s ease-in-out infinite;
   transition:.4s ease;
 }
@@ -167,9 +146,10 @@ body.dark .navbar{
   margin-bottom:10px;
 }
 
-.hero h3{
-  font-weight:400;
-  margin-bottom:10px;
+.english-name{
+  opacity:.9;
+  font-size:1.1rem;
+  margin-bottom:15px;
 }
 
 .hero-buttons{
@@ -181,8 +161,8 @@ body.dark .navbar{
 
 .btn{
   text-decoration:none;
-  border-radius:12px;
   padding:12px 24px;
+  border-radius:12px;
   font-weight:600;
   transition:.3s;
 }
@@ -201,8 +181,6 @@ body.dark .navbar{
   border:2px solid white;
 }
 
-/* ===== CONTENT ===== */
-
 .container{
   max-width:1200px;
   margin:auto;
@@ -211,25 +189,15 @@ body.dark .navbar{
 
 .card{
   background:var(--card);
-
   border-radius:20px;
-
   padding:30px;
-
   margin-bottom:25px;
-
   box-shadow:var(--shadow);
-
-  transition:.3s;
-}
-
-.card:hover{
-  transform:translateY(-5px);
 }
 
 .card h2{
-  margin-bottom:20px;
   color:var(--primary);
+  margin-bottom:20px;
 }
 
 .skills{
@@ -244,9 +212,9 @@ body.dark .navbar{
 
 .bar{
   height:10px;
+  background:#dbeafe;
   border-radius:20px;
   overflow:hidden;
-  background:#dbeafe;
 }
 
 .fill{
@@ -260,21 +228,15 @@ body.dark .navbar{
 
 .projects{
   display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(250px,1fr));
-
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
   gap:20px;
 }
 
 .project-card{
   background:var(--bg);
-  padding:20px;
   border-left:5px solid var(--primary);
   border-radius:15px;
-}
-
-.project-card h3{
-  margin-bottom:10px;
+  padding:20px;
 }
 
 .contact-buttons{
@@ -286,14 +248,10 @@ body.dark .navbar{
 
 .contact-buttons a{
   text-decoration:none;
-  color:white;
-  background:var(--primary);
   padding:12px 20px;
   border-radius:10px;
-}
-
-.contact-buttons a:hover{
-  background:var(--primary-hover);
+  background:var(--primary);
+  color:white;
 }
 
 .hidden{
@@ -305,8 +263,6 @@ footer{
   padding:40px;
   color:var(--text-light);
 }
-
-/* ===== MOBILE ===== */
 
 @media(max-width:768px){
 
@@ -329,10 +285,6 @@ footer{
   height:160px;
 }
 
-.card{
-  padding:20px;
-}
-
 }
 
 </style>
@@ -342,9 +294,7 @@ footer{
 
 <nav class="navbar">
 
-<div class="logo">
-Phasawee
-</div>
+<div class="logo">Phasawee</div>
 
 <ul class="nav-links">
 <li><a href="#about">About</a></li>
@@ -363,8 +313,7 @@ TH
 EN
 </button>
 
-<button
-id="themeBtn"
+<button id="themeBtn"
 class="control-btn"
 onclick="toggleDarkMode()">
 🌙
@@ -389,6 +338,10 @@ class="profile">
 Phasawee Phokinsiri
 </h1>
 
+<p class="english-name">
+Phasawee Phokinsiri
+</p>
+
 <h3 id="title-th">
 ทนายความ | ผู้เชี่ยวชาญด้านการปรับปรุงกระบวนการทางกฎหมาย
 </h3>
@@ -403,6 +356,12 @@ AI • Digital Transformation • Process Improvement
 
 <p id="subtitle-en" class="hidden">
 AI • Digital Transformation • Process Improvement
+</p>
+
+<p style="max-width:700px;margin-top:15px;">
+Legal Professional with expertise in Litigation,
+Collection & Recovery Management, Process Optimization,
+and AI-powered Digital Transformation.
 </p>
 
 <div class="hero-buttons">
@@ -474,30 +433,22 @@ process improvement and AI-driven transformation initiatives.
 
 <div>
 <div class="skill-name">Legal Operations</div>
-<div class="bar">
-<div class="fill" style="width:95%"></div>
-</div>
+<div class="bar"><div class="fill" style="width:95%"></div></div>
 </div>
 
 <div>
 <div class="skill-name">Process Improvement</div>
-<div class="bar">
-<div class="fill" style="width:95%"></div>
-</div>
+<div class="bar"><div class="fill" style="width:95%"></div></div>
 </div>
 
 <div>
 <div class="skill-name">AI Transformation</div>
-<div class="bar">
-<div class="fill" style="width:90%"></div>
-</div>
+<div class="bar"><div class="fill" style="width:90%"></div></div>
 </div>
 
 <div>
 <div class="skill-name">Power Platform</div>
-<div class="bar">
-<div class="fill" style="width:85%"></div>
-</div>
+<div class="bar"><div class="fill" style="width:85%"></div></div>
 </div>
 
 </div>
@@ -506,13 +457,7 @@ process improvement and AI-driven transformation initiatives.
 
 <div id="projects" class="card">
 
-<h2 id="project-th">
-ผลงานสำคัญ
-</h2>
-
-<h2 id="project-en" class="hidden">
-Key Projects
-</h2>
+<h2>Key Projects</h2>
 
 <div class="projects">
 
@@ -542,13 +487,7 @@ Key Projects
 
 <div id="contact" class="card">
 
-<h2 id="contact-th">
-ช่องทางติดต่อ
-</h2>
-
-<h2 id="contact-en" class="hidden">
-Contact
-</h2>
+<h2>Contact</h2>
 
 <p>GitHub : phphasawee-ai</p>
 <p>Email : your-email@example.com</p>
@@ -598,36 +537,36 @@ if(lang==="en"){
 
 function updateThemeButton(){
 
-const btn=document.getElementById("themeBtn");
+const btn=document.getElementById('themeBtn');
 
-if(document.body.classList.contains("dark")){
-  btn.innerHTML="☀️";
+if(document.body.classList.contains('dark')){
+  btn.innerHTML='☀️';
 }else{
-  btn.innerHTML="🌙";
+  btn.innerHTML='🌙';
 }
 
 }
 
 function toggleDarkMode(){
 
-document.body.classList.toggle("dark");
+document.body.classList.toggle('dark');
 
-if(document.body.classList.contains("dark")){
-  localStorage.setItem("theme","dark");
+if(document.body.classList.contains('dark')){
+  localStorage.setItem('theme','dark');
 }else{
-  localStorage.setItem("theme","light");
+  localStorage.setItem('theme','light');
 }
 
 updateThemeButton();
 
 }
 
-document.addEventListener("DOMContentLoaded",function(){
+document.addEventListener('DOMContentLoaded',function(){
 
-const savedTheme=localStorage.getItem("theme");
+const savedTheme=localStorage.getItem('theme');
 
-if(savedTheme==="dark"){
-  document.body.classList.add("dark");
+if(savedTheme==='dark'){
+  document.body.classList.add('dark');
 }
 
 updateThemeButton();
