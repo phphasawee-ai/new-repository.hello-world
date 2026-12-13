@@ -15,7 +15,7 @@
   --text-light:#64748b;
   --primary:#2563eb;
   --primary-hover:#1d4ed8;
-  --shadow:0 8px 30px rgba(0,0,0,0.08);
+  --shadow:0 8px 30px rgba(0,0,0,.08);
 }
 
 body.dark{
@@ -25,7 +25,7 @@ body.dark{
   --text-light:#cbd5e1;
   --primary:#60a5fa;
   --primary-hover:#93c5fd;
-  --shadow:0 8px 30px rgba(0,0,0,0.35);
+  --shadow:0 8px 30px rgba(0,0,0,.35);
 }
 
 *{
@@ -39,14 +39,14 @@ html{
 }
 
 body{
-  font-family:'Segoe UI',Tahoma,sans-serif;
+  font-family:"Segoe UI",Tahoma,sans-serif;
   background:var(--bg);
   color:var(--text);
   transition:.3s;
-  line-height:1.6;
+  line-height:1.7;
 }
 
-/* NAVBAR */
+/* ===== NAVBAR ===== */
 
 .navbar{
   position:sticky;
@@ -91,8 +91,6 @@ body.dark .navbar{
   color:var(--primary);
 }
 
-/* CONTROLS */
-
 .controls{
   display:flex;
   gap:10px;
@@ -108,7 +106,7 @@ body.dark .navbar{
   font-weight:600;
 }
 
-/* HERO */
+/* ===== HERO ===== */
 
 .hero{
   min-height:90vh;
@@ -121,34 +119,39 @@ body.dark .navbar{
   text-align:center;
   padding:40px;
 
-  background:
-  linear-gradient(
-    135deg,
-    #2563eb,
-    #3b82f6,
-    #60a5fa
+  background:linear-gradient(
+      135deg,
+      #2563eb,
+      #3b82f6,
+      #60a5fa
   );
 
   color:white;
 }
 
 .profile{
-  width:180px;
-  height:180px;
+  width:220px;
+  height:220px;
+  object-fit:cover;
 
   border-radius:50%;
-  object-fit:cover;
 
   border:5px solid rgba(255,255,255,.5);
 
   margin-bottom:25px;
 
-  box-shadow:0 15px 35px rgba(0,0,0,.2);
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
 
   animation:float 4s ease-in-out infinite;
+  transition:.4s ease;
+}
+
+.profile:hover{
+  transform:scale(1.05);
 }
 
 @keyframes float{
+
   0%,100%{
     transform:translateY(0);
   }
@@ -156,31 +159,36 @@ body.dark .navbar{
   50%{
     transform:translateY(-10px);
   }
+
 }
 
 .hero h1{
   font-size:3rem;
+  margin-bottom:10px;
 }
 
 .hero h3{
   font-weight:400;
-  margin-top:10px;
+  margin-bottom:10px;
 }
 
 .hero-buttons{
-  margin-top:30px;
-
   display:flex;
   gap:15px;
+  margin-top:30px;
   flex-wrap:wrap;
 }
 
 .btn{
   text-decoration:none;
-  padding:12px 24px;
   border-radius:12px;
+  padding:12px 24px;
   font-weight:600;
   transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
 }
 
 .btn-primary{
@@ -189,15 +197,11 @@ body.dark .navbar{
 }
 
 .btn-secondary{
-  border:2px solid white;
   color:white;
+  border:2px solid white;
 }
 
-.btn:hover{
-  transform:translateY(-3px);
-}
-
-/* CONTENT */
+/* ===== CONTENT ===== */
 
 .container{
   max-width:1200px;
@@ -207,9 +211,13 @@ body.dark .navbar{
 
 .card{
   background:var(--card);
+
   border-radius:20px;
+
   padding:30px;
+
   margin-bottom:25px;
+
   box-shadow:var(--shadow);
 
   transition:.3s;
@@ -220,39 +228,41 @@ body.dark .navbar{
 }
 
 .card h2{
-  color:var(--primary);
   margin-bottom:20px;
+  color:var(--primary);
 }
 
 .skills{
   display:grid;
-  gap:15px;
+  gap:20px;
 }
 
 .skill-name{
-  font-weight:600;
   margin-bottom:5px;
+  font-weight:600;
 }
 
 .bar{
   height:10px;
-  background:#dbeafe;
   border-radius:20px;
   overflow:hidden;
+  background:#dbeafe;
 }
 
 .fill{
   height:100%;
   background:linear-gradient(
-    90deg,
-    #2563eb,
-    #60a5fa
+      90deg,
+      #2563eb,
+      #60a5fa
   );
 }
 
 .projects{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  grid-template-columns:
+  repeat(auto-fit,minmax(250px,1fr));
+
   gap:20px;
 }
 
@@ -280,11 +290,14 @@ body.dark .navbar{
   background:var(--primary);
   padding:12px 20px;
   border-radius:10px;
-  transition:.3s;
 }
 
 .contact-buttons a:hover{
   background:var(--primary-hover);
+}
+
+.hidden{
+  display:none;
 }
 
 footer{
@@ -293,36 +306,32 @@ footer{
   color:var(--text-light);
 }
 
-.hidden{
-  display:none;
-}
-
-/* MOBILE */
+/* ===== MOBILE ===== */
 
 @media(max-width:768px){
 
-  .navbar{
-    flex-direction:column;
-    gap:15px;
-  }
+.navbar{
+  flex-direction:column;
+  gap:15px;
+}
 
-  .nav-links{
-    flex-wrap:wrap;
-    justify-content:center;
-  }
+.nav-links{
+  flex-wrap:wrap;
+  justify-content:center;
+}
 
-  .hero h1{
-    font-size:2rem;
-  }
+.hero h1{
+  font-size:2rem;
+}
 
-  .profile{
-    width:140px;
-    height:140px;
-  }
+.profile{
+  width:160px;
+  height:160px;
+}
 
-  .card{
-    padding:20px;
-  }
+.card{
+  padding:20px;
+}
 
 }
 
@@ -354,7 +363,10 @@ TH
 EN
 </button>
 
-<button class="control-btn" onclick="toggleDarkMode()">
+<button
+id="themeBtn"
+class="control-btn"
+onclick="toggleDarkMode()">
 🌙
 </button>
 
@@ -395,9 +407,7 @@ AI • Digital Transformation • Process Improvement
 
 <div class="hero-buttons">
 
-<a
-href="#contact"
-class="btn btn-primary">
+<a href="#contact" class="btn btn-primary">
 ติดต่อฉัน
 </a>
 
@@ -417,17 +427,13 @@ GitHub
 
 <div id="about" class="card">
 
-<h2 id="about-th">
-เกี่ยวกับฉัน
-</h2>
-
-<h2 id="about-en" class="hidden">
-About Me
-</h2>
+<h2 id="about-th">เกี่ยวกับฉัน</h2>
+<h2 id="about-en" class="hidden">About Me</h2>
 
 <p id="about-content-th">
 มีประสบการณ์ด้านกฎหมาย การดำเนินคดี การติดตามหนี้
-การพัฒนากระบวนการทำงาน และการนำ AI มาช่วยเพิ่มประสิทธิภาพองค์กร
+การพัฒนากระบวนการทำงาน และการประยุกต์ใช้ AI
+เพื่อเพิ่มประสิทธิภาพการดำเนินงาน
 </p>
 
 <p id="about-content-en" class="hidden">
@@ -439,13 +445,8 @@ process improvement and AI-driven transformation initiatives.
 
 <div id="experience" class="card">
 
-<h2 id="exp-th">
-ประสบการณ์
-</h2>
-
-<h2 id="exp-en" class="hidden">
-Experience
-</h2>
+<h2 id="exp-th">ประสบการณ์</h2>
+<h2 id="exp-en" class="hidden">Experience</h2>
 
 <ul id="exp-list-th">
 <li>บริหารงานกฎหมายและคดี</li>
@@ -467,9 +468,7 @@ Experience
 
 <div class="card">
 
-<h2>
-Skills
-</h2>
+<h2>Skills</h2>
 
 <div class="skills">
 
@@ -564,8 +563,7 @@ rel="noopener">
 GitHub
 </a>
 
-<a
-href="mailto:your-email@example.com">
+<a href="mailto:your-email@example.com">
 Email
 </a>
 
@@ -598,9 +596,43 @@ if(lang==="en"){
 
 }
 
-function toggleDarkMode(){
-  document.body.classList.toggle('dark');
+function updateThemeButton(){
+
+const btn=document.getElementById("themeBtn");
+
+if(document.body.classList.contains("dark")){
+  btn.innerHTML="☀️";
+}else{
+  btn.innerHTML="🌙";
 }
+
+}
+
+function toggleDarkMode(){
+
+document.body.classList.toggle("dark");
+
+if(document.body.classList.contains("dark")){
+  localStorage.setItem("theme","dark");
+}else{
+  localStorage.setItem("theme","light");
+}
+
+updateThemeButton();
+
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const savedTheme=localStorage.getItem("theme");
+
+if(savedTheme==="dark"){
+  document.body.classList.add("dark");
+}
+
+updateThemeButton();
+
+});
 
 </script>
 
