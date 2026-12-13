@@ -1,74 +1,283 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phasawee Phokinsiri</title>
+
+<title>พศวีร์ โภคินศิริ | Phasawee Phokinsiri</title>
 
 <style>
 
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI,Tahoma,sans-serif;
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+    background:#f4f6f9;
+    color:#333;
+}
+
+.language-switch{
+    text-align:right;
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#0d6efd;
+    color:white;
+    margin-left:5px;
+}
+
+button:hover{
+    background:#0b5ed7;
+}
 
 header{
     text-align:center;
-    padding:40px;
-}
-
-.card{
-    background:white;
-    padding:20px;
-    margin:20px 0;
-    border-radius:12px;
-    box-shadow:0 2px 8px rgba(0,0,0,.1);
+    padding:60px 20px;
 }
 
 h1{
     color:#0d6efd;
+    margin-bottom:10px;
 }
+
+.card{
+    background:white;
+    margin:20px 0;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#0d6efd;
+}
+
+ul{
+    line-height:1.8;
+}
+
+footer{
+    text-align:center;
+    margin-top:40px;
+    color:#666;
+}
+
+.hidden{
+    display:none;
+}
+
+.project{
+    border-left:4px solid #0d6efd;
+    padding-left:15px;
+    margin-bottom:20px;
+}
+
 </style>
 </head>
 
 <body>
 
+<div class="language-switch">
+    <button onclick="changeLanguage('th')">ไทย</button>
+    <button onclick="changeLanguage('en')">English</button>
+</div>
+
 <header>
-<h1>Phasawee Phokinsiri</h1>
-<p>Lawyer | Legal Process Optimization Specialist | AI Transformation</p>
+
+<h1 id="name-th">พศวีร์ โภคินศิริ</h1>
+<h1 id="name-en" class="hidden">Phasawee Phokinsiri</h1>
+
+<p id="position-th">
+ทนายความ | ผู้เชี่ยวชาญด้านการปรับปรุงกระบวนการทางกฎหมาย |
+AI และ Digital Transformation
+</p>
+
+<p id="position-en" class="hidden">
+Lawyer | Legal Process Optimization Specialist |
+AI & Digital Transformation
+</p>
+
 </header>
 
 <div class="card">
-<h2>About Me</h2>
-<p>
-Experienced in legal operations, debt recovery processes,
-digital transformation and AI implementation.
+
+<h2 id="about-title-th">เกี่ยวกับฉัน</h2>
+<h2 id="about-title-en" class="hidden">About Me</h2>
+
+<p id="about-th">
+มีประสบการณ์ด้านงานกฎหมาย การดำเนินคดี การบริหารจัดการงานติดตามหนี้
+การปรับปรุงกระบวนการทำงาน และการประยุกต์ใช้เทคโนโลยีดิจิทัล
+เพื่อเพิ่มประสิทธิภาพในการดำเนินงานขององค์กร
 </p>
+
+<p id="about-en" class="hidden">
+Experienced in legal operations, litigation management,
+debt recovery processes, business process improvement,
+and digital transformation initiatives.
+Passionate about leveraging technology and AI to improve organizational efficiency.
+</p>
+
 </div>
 
 <div class="card">
-<h2>Expertise</h2>
-<ul>
-<li>Legal Operations</li>
-<li>Collection & Recovery Process</li>
-<li>Power Platform</li>
+
+<h2 id="expertise-title-th">ความเชี่ยวชาญ</h2>
+<h2 id="expertise-title-en" class="hidden">Expertise</h2>
+
+<ul id="expertise-th">
+<li>การบริหารงานกฎหมาย</li>
+<li>การดำเนินคดีและติดตามคดี</li>
+<li>การติดตามหนี้และฟื้นฟูหนี้</li>
+<li>การปรับปรุงกระบวนการทำงาน</li>
+<li>Microsoft Power Platform</li>
 <li>AI Transformation</li>
 </ul>
-</div>
 
-<div class="card">
-<h2>Work Experience</h2>
-
-<ul>
-<li>Legal Process Management</li>
+<ul id="expertise-en" class="hidden">
+<li>Legal Operations</li>
 <li>Litigation Management</li>
-<li>Collection Recovery Operations</li>
-<li>Digital Transformation Projects</li>
+<li>Collection & Recovery Operations</li>
+<li>Business Process Improvement</li>
+<li>Microsoft Power Platform</li>
+<li>AI Transformation</li>
 </ul>
+
 </div>
 
 <div class="card">
-<h2>Contact</h2>
-<p>GitHub: phphasawee-ai</p>
+
+<h2 id="exp-title-th">ประสบการณ์การทำงาน</h2>
+<h2 id="exp-title-en" class="hidden">Work Experience</h2>
+
+<ul id="exp-th">
+<li>บริหารและติดตามคดีทางกฎหมาย</li>
+<li>บริหารกระบวนการติดตามหนี้และฟื้นฟูหนี้</li>
+<li>จัดทำและตรวจสอบเอกสารทางกฎหมาย</li>
+<li>ออกแบบและพัฒนากระบวนการทำงานดิจิทัล</li>
+<li>นำ AI และ Automation มาประยุกต์ใช้ในการทำงาน</li>
+</ul>
+
+<ul id="exp-en" class="hidden">
+<li>Litigation and Case Management</li>
+<li>Collection & Recovery Process Management</li>
+<li>Legal Documentation and Contract Review</li>
+<li>Digital Process Transformation</li>
+<li>AI and Automation Adoption</li>
+</ul>
+
 </div>
 
-</body>
+<div class="card">
+
+<h2 id="project-title-th">ผลงานสำคัญ</h2>
+<h2 id="project-title-en" class="hidden">Key Projects</h2>
+
+<div class="project">
+
+<h3 id="p1-th">e-POA Transformation</h3>
+<h3 id="p1-en" class="hidden">e-POA Transformation</h3>
+
+<p id="p1desc-th">
+ออกแบบกระบวนการมอบอำนาจแบบดิจิทัล
+เพื่อลดเอกสารและเพิ่มความสามารถในการตรวจสอบย้อนหลัง
+</p>
+
+<p id="p1desc-en" class="hidden">
+Designed a digital Power of Attorney workflow
+to reduce paperwork and improve auditability.
+</p>
+
+</div>
+
+<div class="project">
+
+<h3 id="p2-th">Collection Recovery Dashboard</h3>
+<h3 id="p2-en" class="hidden">Collection Recovery Dashboard</h3>
+
+<p id="p2desc-th">
+ออกแบบ Dashboard ติดตามสถานะงานติดตามหนี้
+และวัดผลประสิทธิภาพของทีม
+</p>
+
+<p id="p2desc-en" class="hidden">
+Developed dashboards to monitor recovery processes
+and visualize team performance.
+</p>
+
+</div>
+
+<div class="project">
+
+<h3 id="p3-th">AI Knowledge Hub</h3>
+<h3 id="p3-en" class="hidden">AI Knowledge Hub</h3>
+
+<p id="p3desc-th">
+พัฒนาศูนย์กลางองค์ความรู้ด้าน AI
+เพื่อสนับสนุนการเรียนรู้และการใช้งานในองค์กร
+</p>
+
+<p id="p3desc-en" class="hidden">
+Built an AI knowledge hub to support learning,
+knowledge sharing, and AI adoption.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 id="contact-title-th">ช่องทางติดต่อ</h2>
+<h2 id="contact-title-en" class="hidden">Contact</h2>
+
+<div id="contact-th">
+<p><strong>GitHub:</strong> phphasawee-ai</p>
+<p><strong>LinkedIn:</strong> เพิ่มลิงก์ของคุณ</p>
+<p><strong>Email:</strong> เพิ่มอีเมลของคุณ</p>
+</div>
+
+<div id="contact-en" class="hidden">
+<p><strong>GitHub:</strong> phphasawee-ai</p>
+<p><strong>LinkedIn:</strong> Add your LinkedIn URL</p>
+<p><strong>Email:</strong> Add your email address</p>
+</div>
+
+</div>
+
+<footer>
+    © 2026 Phasawee Phokinsiri
+</footer>
+
+<script>
+
+function changeLanguage(lang){
+
+const thElements=document.querySelectorAll('[id$="-th"]');
+const enElements=document.querySelectorAll('[id$="-en"]');
+
+if(lang==='th'){
+    thElements.forEach(el=>el.classList.remove('hidden'));
+    enElements.forEach(el=>el.classList.add('hidden'));
+}
+
+if(lang==='en'){
+    thElements.forEach(el=>el.classList.add('hidden'));
+    enElements.forEach(el=>el.classList.remove('hidden'));
+}
+
+}
+
+</script>
 
 </body>
 </html>
