@@ -2,12 +2,9 @@
 This repository is for practicing the GitHub Flow
 # Hello World
 
-สวัสดีครับ
-
-Repository นี้ใช้สำหรับเรียนรู้ GitHub
+My first GitHub project
 
 ## About Me
-
+- Phasawee
 - Lawyer
 - AI & Digital Transformation
-- Process Improvement
