@@ -5,6 +5,21 @@ This repository is for practicing the GitHub Flow
 My first GitHub project
 
 ## About Me
-- Phasawee
-- Lawyer
-- AI & Digital Transformation
+# Phasawee
+
+Lawyer | Legal Process Optimization Specialist
+
+## Expertise
+- Legal Operations
+- Collection & Recovery Process
+- AI Transformation
+- Power Platform
+
+## Projects
+- e-POA Transformation
+- Collection Dashboard
+- AI Knowledge Hub
+
+## Contact
+- LinkedIn
+- GitHub
