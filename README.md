@@ -23,5 +23,3 @@ Lawyer | Legal Process Optimization Specialist
 ## Contact
 
 - GitHub: https://github.com/phphasawee-ai
-- LinkedIn: https://www.linkedin.com/in/your-profile
-- Email: ph.phasawee@email.com
