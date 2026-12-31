@@ -225,6 +225,7 @@ body.dark .navbar{
   max-width:1200px;
   margin:auto;
   padding:40px 20px;
+  overflow-x:clip;
 }
 
 .card{
@@ -431,7 +432,7 @@ class="profile">
 Phasawee Phokinsiri
 </h1>
 
-<p class="hero-sub">
+<p class="hero-sub" id="sub-th">
 Phasawee Phokinsiri
 </p>
 
@@ -450,7 +451,8 @@ AI • Digital Transformation • Process Improvement
 <div class="hero-buttons">
 
 <a href="#contact" class="btn btn-primary">
-ติดต่อฉัน
+<span id="contact-btn-th">ติดต่อฉัน</span>
+<span id="contact-btn-en" class="hidden">Contact me</span>
 </a>
 
 <a
@@ -471,9 +473,14 @@ GitHub
 
 <h2>About Me</h2>
 
-<p>
+<p id="about-text-th">
 มีประสบการณ์ด้านกฎหมาย การดำเนินคดี การติดตามหนี้
 การพัฒนากระบวนการทำงาน และ Digital Transformation
+</p>
+
+<p id="about-text-en" class="hidden">
+Experienced in law, litigation, debt collection,
+work process improvement and digital transformation.
 </p>
 
 </div>
@@ -594,6 +601,9 @@ if(lang==="en"){
   en.forEach(el=>el.classList.remove("hidden"));
 }
 
+document.documentElement.lang=lang;
+localStorage.setItem('lang',lang);
+
 }
 
 function updateThemeButton(){
@@ -646,6 +656,10 @@ const theme=localStorage.getItem('theme');
 
 if(theme==='dark'){
 document.body.classList.add('dark');
+}
+
+if(localStorage.getItem('lang')==='en'){
+changeLanguage('en');
 }
 
 updateThemeButton();
